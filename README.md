@@ -8,12 +8,13 @@ The project orchestrates a structured, sequential debate where AI agents take on
 * **Judge:** Reviews the arguments presented by both sides objectively and declares a winner based on logic, persuasion, and clarity.
 
 ## **Sequential Workflow**
-The crew operates using `Process.sequential`, ensuring each step builds on the previous output:
+The crew operates using `Process.sequential`, passing your chosen `motion` through each stage:
 1. **Propose:** The debater constructs the opening argument in favor of the topic.
 2. **Oppose:** The debater pivots to challenge the opening statement and argue against the motion.
 3. **Decide:** The judge evaluates the full exchange and outputs a final verdict with reasoning.
 
 ## **Key Features**
+* **Interactive CLI Input:** Prompts you for a custom debate `motion` at runtime via `input("Enter the motion:")` and passes it dynamically to `Debate().crew().kickoff(inputs=inputs)`.
 * **Declarative Architecture:** Uses CrewAI's `@CrewBase` decorator and external YAML configurations (`agents.yaml` and `tasks.yaml`) for clean, maintainable prompts.
 * **Fast & Cost-Effective LLM:** Configured with `gemini/gemini-3.1-flash-lite` via `python-dotenv` for secure API key management.
 * **Full Observability:** Includes `verbose=True` and `tracing=True` to monitor agent reasoning, intermediate steps, and decision-making in real time.
