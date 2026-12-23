@@ -1,6 +1,29 @@
-# Debate Crew
+# **Debate Crew**
+AI Debate Crew is an autonomous multi-agent debating system built with CrewAI and powered by Google's Gemini 3.1 Flash Lite model.
 
-Welcome to the Debate Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+The project orchestrates a structured, sequential debate where AI agents take on distinct roles—presenting arguments, formulating counterarguments, and delivering a final, reasoned verdict on a given topic by a judge.
+
+## **Agent Roles**
+* **Debater:** Argues both sides of the motion, generating compelling points for the proposition and strong rebuttals for the opposition.
+* **Judge:** Reviews the arguments presented by both sides objectively and declares a winner based on logic, persuasion, and clarity.
+
+## **Sequential Workflow**
+The crew operates using `Process.sequential`, ensuring each step builds on the previous output:
+1. **Propose:** The debater constructs the opening argument in favor of the topic.
+2. **Oppose:** The debater pivots to challenge the opening statement and argue against the motion.
+3. **Decide:** The judge evaluates the full exchange and outputs a final verdict with reasoning.
+
+## **Key Features**
+* **Declarative Architecture:** Uses CrewAI's `@CrewBase` decorator and external YAML configurations (`agents.yaml` and `tasks.yaml`) for clean, maintainable prompts.
+* **Fast & Cost-Effective LLM:** Configured with `gemini/gemini-3.1-flash-lite` via `python-dotenv` for secure API key management.
+* **Full Observability:** Includes `verbose=True` and `tracing=True` to monitor agent reasoning, intermediate steps, and decision-making in real time.
+
+## **Tech Stack**
+* **Language:** Python
+* **Framework:** CrewAI
+* **LLM:** Google Gemini API (`gemini-3.1-flash-lite`)
+* **Environment Management:** `python-dotenv`
+
 
 ## Installation
 
@@ -42,13 +65,3 @@ This example, unmodified, will run the create a `report.md` file with the output
 ## Understanding Your Crew
 
 The debate Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
-
-## Support
-
-For support, questions, or feedback regarding the Debate Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
